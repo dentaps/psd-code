@@ -1,0 +1,64 @@
+# Skills
+
+Each skill is `skills/<name>/SKILL.md`. In Claude Code they load as `psd-code:<name>` and trigger from their `description`. Skills that rely on a hook start with a **Hook check**: outside Claude Code the agent asks whether to create the equivalent hook first, and never does so uninvited.
+
+## commit
+
+Creates commits as `{gitmoji} {type} ({SCOPE_UPPER_CASE}): {Message}`.
+
+1. Read `git status` and the diff.
+2. Split into logical changes, one commit each, staging only that change's files.
+3. Commit; repeat until clean.
+
+| type | gitmoji | | type | gitmoji |
+|---|---|---|---|---|
+| feat | `:sparkles:` | | perf | `:zap:` |
+| fix | `:bug:` | | test | `:white_check_mark:` |
+| docs | `:memo:` | | build | `:package:` |
+| style | `:art:` | | ci | `:construction_worker:` |
+| refactor | `:recycle:` | | chore | `:wrench:` |
+| revert | `:rewind:` | | | |
+
+Rules: scope is UPPER_CASE; message is imperative with no trailing period; never a co-author or "generated with" trailer; never `--no-verify`; never amend or push unless asked. Enforced by the `guard.mjs` hook.
+
+## deploy
+
+1. Tree clean (else commit leftovers via `commit`).
+2. Update docs first (README, CHANGELOG, docs/) and commit them.
+3. Choose the bump from the commits since the last bump: MAJOR = breaking, MINOR = feature, PATCH = fix/chore/small improvement.
+4. Edit the version where the project keeps it.
+5. Commit only the version files, alone, last: `:rocket: ci (DEPLOY): Bump version to x.x.x.x` (`PUBLISH` for libraries).
+6. Confirm the bump is HEAD, then push. The guard blocks the push if a bump commit exists but is not last.
+
+Version is `MAJOR.MINOR.PATCH.ITERATION`; ITERATION only increments on a redeploy and resets to 0 when any other segment changes.
+
+## graphify
+
+Optional personal setup. Calls a central graphify wrapper (`$GRAPHIFY_HOME/bin/graphify`) to add, refresh (`update`, `update --force` after deleting code) and query (`query`, `explain`, `path`, `section`) a project's graph, stored outside the repo. Prefer graph queries for structure and relations; use grep for exact strings. Skipped when the wrapper is not installed.
+
+## onboard
+
+Learn a project before changing it: read docs, refresh the graph, fix doc gaps (committed via `commit`), run all tests, add/update benchmarks in the project's `benchmark/` folder, finish with a 5-line summary.
+
+## engineer
+
+Rules for implementation:
+- Advisor = Opus; ponytail skill on `ultra`; C# auto-detected (`*.sln`, `*.csproj`, `*.cs`) and `rules-csharp` applied.
+- Subagents: 5 per turn in total including nested ones, always `model: "haiku"` unless `CLAUDE_CODE_SUBAGENT_MODEL` is set; ask the user to raise the cap (they type `+N subagents`).
+- Per change: advisor plans, smallest complete change, 100% line and branch coverage with negative and edge cases, benchmark first then optimize hot paths, weigh performance/security/robustness/reliability/maintainability, advisor reviews, commit via `commit`.
+
+## rules-csharp
+
+Distilled from the SonarQube C# default profile ("Sonar way"): never-ship bugs, vulnerabilities, and code smells by theme, by rule ID. Overrides S3267: on hot paths use `for`/`foreach` over concrete types instead of LINQ; LINQ is fine off hot paths; never enumerate twice.
+
+## advisor
+
+A persistent "{Model} Advisor" session (needs the Claude desktop app):
+1. Find an existing one (title ends in `Advisor`; never "Advisor {Model}", which is Claude's built-in) in this project's folder, or create one after asking you for the model.
+2. Effort defaults: Opus/Fable `low` (asks before higher), Sonnet `high`, Haiku inherit.
+3. Send a hand-written ~40-line brief (goal, state, the hard question, evidence, PLAN/REVIEW ask), then end the turn; read the reply from the wake-up note.
+4. The Advisor only plans and reviews. It never implements unless you ask and confirm in chat; it stays in plan mode.
+
+## workflow
+
+Runs the suite by calling other skills by name: `onboard`, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release). It copies no content, so updating a skill never requires updating `workflow`.

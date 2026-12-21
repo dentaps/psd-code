@@ -1,0 +1,19 @@
+# Changelog
+
+Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
+
+## 1.1.2 - 2026-12-21
+- SessionStart now also reminds the agent to use `psd-code:advisor` for hard tasks.
+- Graphify hook works without the graphify wrapper (only prints the advisor line).
+
+## 1.1.1 - 2026-12-21
+- `advisor`: executor gate (plans and reviews only), effort defaults (Opus/Fable low, Sonnet high), subscribe-before-send, setup turn for pricier models, stricter session lookup.
+- `workflow`: advisor is called from inside the engineer step.
+
+## 1.1.0 - 2026-12-21
+- New skills: `graphify`, `onboard`, `engineer`, `rules-csharp`, `advisor`, `workflow`.
+- New hooks: graphify nudge, 5-subagent limit with Haiku-only gate.
+
+## 1.0.0 - 2026-12-17
+- Skills: `commit`, `deploy`.
+- Hooks: commit-message and push guard, `bash.exe.stackdump` cleanup.
