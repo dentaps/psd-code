@@ -1,0 +1,14 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "psd-code",
+  "description": "PSD coding workflow skills and hooks for Claude Code.",
+  "owner": { "name": "PSD" },
+  "plugins": [
+    {
+      "name": "psd-code",
+      "description": "Commit format + guard, semver release flow, onboarding, engineering rules, C# rules, Advisor session, workflow suite, and safety hooks.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
