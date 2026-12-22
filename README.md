@@ -2,7 +2,7 @@
 
 A Claude Code plugin with the PSD coding workflow: a strict commit format, a semver release flow, project onboarding, engineering rules, C# rules, a separate "Advisor" session, and hooks that enforce the rules instead of trusting the model to remember them.
 
-- **8 skills**: `commit`, `deploy`, `graphify`, `onboard`, `engineer`, `rules-csharp`, `advisor`, `workflow`
+- **9 skills**: `commit`, `deploy`, `deploy-monitor`, `graphify`, `onboard`, `engineer`, `rules-csharp`, `advisor`, `workflow`
 - **4 hooks** (Claude Code only): commit/push guard, 5-subagent limit, graphify nudge + advisor reminder, `bash.exe.stackdump` cleanup
 - Pure Node (>= 18) scripts, no dependencies, fail-open (a bug in a hook never blocks your work)
 
@@ -29,6 +29,7 @@ Skills are plain `SKILL.md` files, so any harness that reads that format can use
 |---|---|
 | [`commit`](skills/commit/SKILL.md) | Commits as `{gitmoji} {type} ({SCOPE}): {Message}`, one per logical change, no co-author trailer |
 | [`deploy`](skills/deploy/SKILL.md) | Release: docs first, semver bump with a 4th iteration segment, bump commit last and alone, push |
+| [`deploy-monitor`](skills/deploy-monitor/SKILL.md) | Deploy, then watch the CI pipeline in a browser until the artifact is verified |
 | [`graphify`](skills/graphify/SKILL.md) | Build/refresh/query a project knowledge graph in a central store (optional personal setup) |
 | [`onboard`](skills/onboard/SKILL.md) | Learn a project: docs, graph, doc gaps, run tests, benchmarks |
 | [`engineer`](skills/engineer/SKILL.md) | Implementation rules: advisor, ponytail ultra, 100% coverage, benchmark-driven optimization, subagent limits |

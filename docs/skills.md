@@ -32,6 +32,10 @@ Rules: scope is UPPER_CASE; message is imperative with no trailing period; never
 
 Version is `MAJOR.MINOR.PATCH.ITERATION`; ITERATION only increments on a redeploy and resets to 0 when any other segment changes.
 
+## deploy-monitor
+
+Wraps `deploy`: after the push it opens the pipeline page (asks which browser; never signs in for you), polls the run for the pushed commit, cancels and starts a new pipeline for a stuck job, reads failed job logs, and reports success only when the pipeline passed and the artifact is really available (for NuGet, a restore into a fresh packages folder). Re-runs and fix loops are capped at 2.
+
 ## graphify
 
 Optional personal setup. Calls a central graphify wrapper (`$GRAPHIFY_HOME/bin/graphify`) to add, refresh (`update`, `update --force` after deleting code) and query (`query`, `explain`, `path`, `section`) a project's graph, stored outside the repo. Prefer graph queries for structure and relations; use grep for exact strings. Skipped when the wrapper is not installed.
@@ -61,4 +65,4 @@ A persistent "{Model} Advisor" session (needs the Claude desktop app):
 
 ## workflow
 
-Runs the suite by calling other skills by name: `onboard`, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release). It copies no content, so updating a skill never requires updating `workflow`.
+Runs the suite by calling other skills by name: `onboard`, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release), with `deploy-monitor` when you also want the pipeline watched. It copies no content, so updating a skill never requires updating `workflow`.

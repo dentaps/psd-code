@@ -2,6 +2,10 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.2.0 - 2026-12-22
+- New skill `deploy-monitor`: deploy, watch the pipeline, verify the artifact.
+- `workflow` points to `deploy-monitor`.
+
 ## 1.1.2 - 2026-12-21
 - SessionStart now also reminds the agent to use `psd-code:advisor` for hard tasks.
 - Graphify hook works without the graphify wrapper (only prints the advisor line).
