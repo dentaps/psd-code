@@ -2,6 +2,9 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.2.1 - 2026-12-22
+- `advisor`: default model is Opus 5.6; choices updated to Sonnet 5.6, Fable 5.2, Haiku 5.5.
+
 ## 1.2.0 - 2026-12-22
 - New skill `deploy-monitor`: deploy, watch the pipeline, verify the artifact.
 - `workflow` points to `deploy-monitor`.

@@ -58,7 +58,7 @@ Distilled from the SonarQube C# default profile ("Sonar way"): never-ship bugs, 
 ## advisor
 
 A persistent "{Model} Advisor" session (needs the Claude desktop app):
-1. Find an existing one (title ends in `Advisor`; never "Advisor {Model}", which is Claude's built-in) in this project's folder, or create one after asking you for the model.
+1. Find an existing one (title ends in `Advisor`; never "Advisor {Model}", which is Claude's built-in) in this project's folder, or create one after asking you for the model (default: Opus 5.6).
 2. Effort defaults: Opus/Fable `low` (asks before higher), Sonnet `high`, Haiku inherit.
 3. Send a hand-written ~40-line brief (goal, state, the hard question, evidence, PLAN/REVIEW ask), then end the turn; read the reply from the wake-up note.
 4. The Advisor only plans and reviews. It never implements unless you ask and confirm in chat; it stays in plan mode.
