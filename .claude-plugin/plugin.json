@@ -1,10 +1,22 @@
 {
   "name": "psd-code",
-  "version": "1.1.2",
-  "description": "PSD coding workflow for Claude Code: commit format + guard, semver release flow, onboarding, engineering rules, C# rules, Advisor session, and hooks (commit/push guard, 5-subagent limit, graphify nudge, stackdump cleanup).",
-  "author": { "name": "PSD", "url": "https://github.com/dentaps" },
+  "version": "1.2.0",
+  "description": "PSD coding workflow for Claude Code: commit format + guard, semver release flow, onboarding, engineering rules, C# rules, Advisor session, deploy monitor (watch the pipeline until the release is verified), and hooks (commit/push guard, 5-subagent limit, graphify nudge, stackdump cleanup).",
+  "author": {
+    "name": "PSD",
+    "url": "https://github.com/dentaps"
+  },
   "homepage": "https://github.com/dentaps/psd-code",
   "repository": "https://github.com/dentaps/psd-code",
   "license": "MIT",
-  "keywords": ["workflow", "git", "commit", "semver", "hooks", "csharp", "advisor", "skills"]
+  "keywords": [
+    "workflow",
+    "git",
+    "commit",
+    "semver",
+    "hooks",
+    "csharp",
+    "advisor",
+    "skills"
+  ]
 }
