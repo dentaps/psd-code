@@ -11,6 +11,7 @@ This skill holds no rules of its own. For each phase, invoke the named skill wit
 3. `psd-code:advisor` – called from inside step 2, not after it: plan before implementing, review before done, when the user wants a separate Advisor session. Otherwise engineer's built-in advisor steps are enough.
 4. `psd-code:commit` – one commit per logical change.
 5. `psd-code:deploy` – only when the user asked to release.
+   Add `psd-code:deploy-monitor` when the user also wants the pipeline watched until the release is verified.
 
 Rules:
 - Do not copy or restate the other skills' content here. Update them, not this file.
