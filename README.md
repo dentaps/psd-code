@@ -2,7 +2,7 @@
 
 A Claude Code plugin with the PSD coding workflow: a strict commit format, a semver release flow, project onboarding, engineering rules, C# rules, a separate "Advisor" session, and hooks that enforce the rules instead of trusting the model to remember them.
 
-- **9 skills**: `commit`, `deploy`, `deploy-monitor`, `graphify`, `onboard`, `engineer`, `rules-csharp`, `advisor`, `workflow`
+- **10 skills**: `commit`, `deploy`, `deploy-monitor`, `graphify`, `onboard`, `engineer`, `rules-csharp`, `advisor`, `director`, `workflow`
 - **4 hooks** (Claude Code only): commit/push guard, 5-subagent limit, graphify nudge + advisor reminder, `bash.exe.stackdump` cleanup
 - Pure Node (>= 18) scripts, no dependencies, fail-open (a bug in a hook never blocks your work)
 
@@ -35,6 +35,7 @@ Skills are plain `SKILL.md` files, so any harness that reads that format can use
 | [`engineer`](skills/engineer/SKILL.md) | Implementation rules: advisor, ponytail ultra, 100% coverage, benchmark-driven optimization, subagent limits |
 | [`rules-csharp`](skills/rules-csharp/SKILL.md) | C# rules from SonarQube's default profile, with a performance-first LINQ/loop policy |
 | [`advisor`](skills/advisor/SKILL.md) | A separate "{Model} Advisor" session that plans and reviews; never implements |
+| [`director`](skills/director/SKILL.md) | The reverse of advisor: this session plans and reviews, a separate "{Model} Implementer" session writes the code |
 | [`workflow`](skills/workflow/SKILL.md) | The whole flow in order, by calling the other skills by name |
 
 Details: [docs/skills.md](docs/skills.md).

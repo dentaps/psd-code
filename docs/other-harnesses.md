@@ -19,6 +19,7 @@ Harnesses that read `AGENTS.md` can use the one in the repo root as a short poin
 | Piece | Why | Substitute |
 |---|---|---|
 | Hooks (`hooks/`) | Claude Code event system | Each skill's **Hook check** asks whether to create an equivalent, and lists the by-hand steps |
+| `director` | Uses the Claude desktop app's session tools | Keep the plan file; implement and review in separate chats of your harness |
 | `advisor` | Uses the Claude desktop app's session tools | Use your harness's own review/second-opinion mechanism |
 | `/plugin` install | Claude Code only | Copy files as above |
 

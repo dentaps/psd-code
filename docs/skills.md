@@ -63,6 +63,16 @@ A persistent "{Model} Advisor" session (needs the Claude desktop app):
 3. Send a hand-written ~40-line brief (goal, state, the hard question, evidence, PLAN/REVIEW ask), then end the turn; read the reply from the wake-up note.
 4. The Advisor only plans and reviews. It never implements unless you ask and confirm in chat; it stays in plan mode.
 
+## director
+
+The reverse of `advisor` (needs the Claude desktop app):
+1. Writes `.claude/plans/{task}.md` (goal, constraints, todo with checks, review notes), kept out of git through `info/exclude`.
+2. Asks for the model (default Sonnet 5.6, medium) and starts or reuses a "{Model} Implementer" session in the same folder.
+3. Reviews the diff and runs the tests itself; fixes go into the plan file. After 3 rounds without approval it asks you.
+4. The Implementer commits after approval. Deploy stays with the Director and needs your go-ahead.
+
+Each session has its own 5-subagent limit. "No commit before approval" is an instruction, not a hook.
+
 ## workflow
 
 Runs the suite by calling other skills by name: `onboard`, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release), with `deploy-monitor` when you also want the pipeline watched. It copies no content, so updating a skill never requires updating `workflow`.

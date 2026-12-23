@@ -2,6 +2,12 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.3.0 - 2026-12-23
+- New skill `director`: plan and review here, implement in a separate session.
+- Commit guard also checks the PowerShell tool, its here-strings and `if ($?) { git ... }`.
+- `+X subagents` inside a message from another session or the app no longer raises the limit.
+- No Advisor inside an Implementer session.
+
 ## 1.2.1 - 2026-12-22
 - `advisor`: default model is Opus 5.6; choices updated to Sonnet 5.6, Fable 5.2, Haiku 5.5.
 
