@@ -11,7 +11,7 @@ Version = `MAJOR.MINOR.PATCH.ITERATION`
 - ITERATION: redeploy only, nothing else changed in the first three. Bumping MAJOR/MINOR/PATCH resets it to 0.
 
 Steps:
-1. `git status`. Tree must be clean, or commit leftovers first (use the `commit` skill).
+1. `git status`. Commit leftovers first (use the `commit` skill). Untracked AI and plan files are expected: leave them.
 2. Update docs first (README, CHANGELOG, docs/) to match what changed since the last bump commit (`git log --grep="Bump version" -1`). Commit via the `commit` skill (`:memo: docs (...)`).
 3. Pick the bump level from the commits since the last bump. Unclear? Ask once.
 4. Update the version where the project keeps it (`package.json`, `*.csproj` `<Version>`, `pyproject.toml`, `AssemblyInfo`, etc.). Four segments need a format that allows it (`.csproj`, assembly version); if the file only takes 3, ask where the 4th lives.

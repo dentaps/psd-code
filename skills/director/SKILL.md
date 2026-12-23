@@ -16,11 +16,11 @@ Write `.claude/plans/{task}.md` in the project and use its absolute path from th
 - **Todo**: `- [ ]` items, each with a "done when" check
 - **Review notes** (empty)
 
-No secrets in it. Keep it out of git: add `.claude/plans/` to the file printed by `git rev-parse --git-path info/exclude` (resolve it against the project folder, append only if missing). Do not touch `.gitignore`.
+No secrets in it. Never stage it, and never add it to `.gitignore` or `.git/info/exclude`: it stays untracked, so seeing it in `git status` is expected.
 
 ## 2. Model and session
 1. Every time a session is created, ask (AskUserQuestion, recommended first): Sonnet 5.6 `claude-sonnet-5-6` at medium (Recommended), Haiku 5.5 `claude-haiku-5-5`, Opus 5.6 `claude-opus-5-6`. Never go above `medium` effort unless the user agrees. If the skill fired on its own, this question also asks whether to start a session at all.
-2. Reuse an existing "{Model} Implementer" only if its `cwd` is this project's folder. Otherwise create one: `initiation: "user_asked"`, `context: "fresh"`, `title: "{Model} Implementer"`, `name: "{model}-implementer"`, `use_worktree: false` (the ignored plan file would not exist in a new worktree), `wake_when_done: true`. Omit `permission_mode` so it inherits. If this session is in plan mode the Implementer cannot edit: ask the user to leave plan mode first.
+2. Reuse an existing "{Model} Implementer" only if its `cwd` is this project's folder. Otherwise create one: `initiation: "user_asked"`, `context: "fresh"`, `title: "{Model} Implementer"`, `name: "{model}-implementer"`, `use_worktree: false` (the untracked plan file would not exist in a new worktree), `wake_when_done: true`. Omit `permission_mode` so it inherits. If this session is in plan mode the Implementer cannot edit: ask the user to leave plan mode first.
 3. If the chosen model is pricier than yours, **or** the chosen effort is higher than yours, start with a "reply READY, do nothing else" prompt, set model and effort, confirm with `get_session`, then send the brief. Otherwise pass both to `start_session`.
 
 ## 3. Brief
