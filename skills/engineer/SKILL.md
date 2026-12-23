@@ -6,6 +6,8 @@ description: Working rules once a project is understood: advisor (Opus) plans an
 
 **Hook check (first).** This skill relies on psd-code hooks: commit/push guards, graphify nudge, stackdump cleanup (via the commit, deploy and graphify skills). Hooks only run in Claude Code. If you are not in Claude Code (e.g. another agent), ask the user once: "Create the equivalent hook first, or continue without it?" Wait for the answer; never create it uninvited. Without the hook, do it by hand: follow the by-hand steps in those skills.
 
+**Implementer session** (started by `psd-code:director`): skip setup step 1 and loop steps 1 and 6, the Director plans and reviews. Do step 7 only when the Director approves, and never deploy.
+
 Setup (once per session):
 1. Advisor = Opus. A skill cannot set it; if the `advisor` tool is missing, tell the user to type `/advisor opus`.
 2. Invoke the `ponytail` skill with args `ultra`.

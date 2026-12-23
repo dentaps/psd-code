@@ -7,7 +7,7 @@ import { join } from 'node:path';
 // Optional personal setup: a central graphify wrapper. Set GRAPHIFY_HOME to its folder; without the wrapper this hook only prints the advisor line.
 const BIN = (process.env.GRAPHIFY_HOME || 'D:/git/projects/graphify') + '/bin/graphify';
 const HAS_WRAPPER = existsSync(BIN + (process.platform === 'win32' ? '.cmd' : ''));
-export const ADVISOR_LINE = 'For hard tasks (design choices, multi-file changes, repeated failures), invoke `psd-code:advisor` to plan before you start and to review before you finish.';
+export const ADVISOR_LINE = 'For hard tasks (design choices, multi-file changes, repeated failures), invoke `psd-code:advisor` to plan before you start and to review before you finish (not in an Implementer session).';
 const SEARCH =/^\s*(grep|egrep|fgrep|rg|ag|findstr|select-string)\b/i;
 
 export function isSearch(tool, command = '') {
