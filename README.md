@@ -44,7 +44,7 @@ Details: [docs/skills.md](docs/skills.md).
 
 | Hook | Event | What it does |
 |---|---|---|
-| `guard.mjs pre` | PreToolUse (Bash) | Blocks a `git commit` whose subject breaks the format or carries a co-author trailer; blocks a push when a bump commit exists but is not the last commit |
+| `guard.mjs pre` | PreToolUse (Bash, PowerShell) | Blocks a `git commit` whose subject breaks the format or carries a co-author trailer; blocks a push when a bump commit exists but is not the last commit; blocks committing or pushing AI and plan files outside plugin repos |
 | `guard.mjs clean` | PostToolUse (Bash), Stop | Deletes `bash.exe.stackdump` in the working folder |
 | `subagent-gate.mjs` | PreToolUse (Agent/Task), UserPromptSubmit | Max 5 subagents per turn (nested included), Haiku only; you raise it by typing `+N subagents` |
 | `graphify.mjs` | SessionStart, PreToolUse (Grep/Glob/Bash) | Prints the advisor reminder (and graph info if graphify is set up); redirects the first grep per session to `graphify query` |

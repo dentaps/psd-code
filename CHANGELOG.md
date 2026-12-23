@@ -2,6 +2,11 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.4.0 - 2026-12-23
+- Commit guard: AI and plan files cannot be committed or pushed outside plugin repos.
+- `commit`: no AI attribution in commit messages or PR/MR descriptions.
+- `director` no longer writes to `.git/info/exclude`.
+
 ## 1.3.0 - 2026-12-23
 - New skill `director`: plan and review here, implement in a separate session.
 - Commit guard also checks the PowerShell tool, its here-strings and `if ($?) { git ... }`.

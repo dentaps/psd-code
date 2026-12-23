@@ -8,7 +8,7 @@ Creates commits as `{gitmoji} {type} ({SCOPE_UPPER_CASE}): {Message}`.
 
 1. Read `git status` and the diff.
 2. Split into logical changes, one commit each, staging only that change's files.
-3. Commit; repeat until clean.
+3. Commit; repeat until only AI and plan files are left. Those stay untracked (plugin repos excepted), and no AI attribution goes into commits or PR/MR descriptions.
 
 | type | gitmoji | | type | gitmoji |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Rules: scope is UPPER_CASE; message is imperative with no trailing period; never
 
 ## deploy
 
-1. Tree clean (else commit leftovers via `commit`).
+1. Leftovers committed via `commit` (untracked AI and plan files stay).
 2. Update docs first (README, CHANGELOG, docs/) and commit them.
 3. Choose the bump from the commits since the last bump: MAJOR = breaking, MINOR = feature, PATCH = fix/chore/small improvement.
 4. Edit the version where the project keeps it.
@@ -66,7 +66,7 @@ A persistent "{Model} Advisor" session (needs the Claude desktop app):
 ## director
 
 The reverse of `advisor` (needs the Claude desktop app):
-1. Writes `.claude/plans/{task}.md` (goal, constraints, todo with checks, review notes), kept out of git through `info/exclude`.
+1. Writes `.claude/plans/{task}.md` (goal, constraints, todo with checks, review notes). It is never staged and stays untracked.
 2. Asks for the model (default Sonnet 5.6, medium) and starts or reuses a "{Model} Implementer" session in the same folder.
 3. Reviews the diff and runs the tests itself; fixes go into the plan file. After 3 rounds without approval it asks you.
 4. The Implementer commits after approval. Deploy stays with the Director and needs your go-ahead.

@@ -12,7 +12,12 @@ The commit and push check runs on the `Bash` and `PowerShell` tools, including P
 - A subject containing "Bump version" must be exactly `:rocket: ci (DEPLOY|PUBLISH): Bump version to x.x.x.x`.
 - Any `Co-Authored-By` or "Generated with Claude" text in the message is rejected.
 - On `git push`: if any commit in `@{u}..HEAD` is a bump commit and it is not the newest, the push is blocked.
-- Limits: a commit with no inline message (editor, `-F`, `--no-edit`) cannot be checked and is allowed; a `git commit` on a later line of a multi-line command is not seen.
+- Limits: a commit with no inline message (editor, `-F`, `--no-edit`) cannot be checked and is allowed; the format check does not see a `git commit` on a later line of a multi-line command (the file check below does).
+
+**AI and plan files** (same `pre` hook, skipped in plugin repos)
+- Blocks a commit with such files staged, a command that could stage them as it commits (add chained with commit, `commit -a`, `commit <paths>`), and a push whose unpushed commits add or modify them, even if a later commit deletes them. Deletions pass. The names are listed in [`skills/commit/SKILL.md`](../skills/commit/SKILL.md).
+- Plugin repo: a `.{name}-plugin/plugin.json` or `marketplace.json` committed in HEAD, or present in a repo with no commits yet.
+- Limits: only commands the agent runs, not your own terminal; git aliases, scripts, and a repo created by `git init` in the same command are not seen; PR/MR descriptions are covered only by the skill's rule.
 
 **`clean`** (PostToolUse `Bash`, Stop): removes `bash.exe.stackdump` from the working folder.
 
