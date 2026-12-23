@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const FORMAT = /^(:[a-z0-9_+-]+:|\p{Extended_Pictographic}️?) (feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert) \([A-Z0-9_]+\): \S/u;
 const BUMP = /^:rocket: ci \((DEPLOY|PUBLISH)\): Bump version to \d+\.\d+\.\d+\.\d+$/;
 // git statement at command start or after ; && || | (not prose or script bodies)
-const gitCmd = (sub) => new RegExp(`(?:^|[;&|]\\s*)git\\s+(?:(?:-C|-c)\\s+\\S+\\s+|--\\S+\\s+)*${sub}\\b`);
+const gitCmd = (sub) => new RegExp(`(?:^|[;&|{]\\s*)git\\s+(?:(?:-C|-c)\\s+\\S+\\s+|--\\S+\\s+)*${sub}\\b`);
 const TRAILER = /co-authored-by|generated with \[?claude/i;
 
 export function commitSubjects(cmd) {
@@ -13,7 +13,8 @@ export function commitSubjects(cmd) {
   const msgs = [];
   const heredoc = cmd.match(/<<-?\s*['"]?(\w+)['"]?\n([\s\S]*?)\n\s*\1/);
   if (heredoc) msgs.push(heredoc[2]);
-  for (const m of cmd.matchAll(/(?:-m\s*|--message[= ])\s*(?:"((?:[^"\\]|\\.)*)"|'([^']*)')/g)) msgs.push(m[1] ?? m[2]);
+  // PowerShell here-string (@'...'@ or @"..."@) first in the alternation, so its body is not scanned again.
+  for (const m of cmd.matchAll(/(?:-m\s*|--message[= ])\s*(?:@(['"])\r?\n([\s\S]*?)\r?\n\1@|"((?:[^"\\]|\\.)*)"|'([^']*)')/g)) msgs.push(m[2] ?? m[3] ?? m[4]);
   return msgs;
 }
 
