@@ -7,8 +7,12 @@ const BASE = Number(process.env.PSD_SUBAGENT_LIMIT) || 5;
 // shortcut: turns that start without a user prompt (side-session wakes) never reset the count, so reset after 10 min idle.
 const STALE_MS = 10 * 60 * 1000;
 
-// "+3 subagents" or "subagents +3" typed by the USER raises this turn's cap. The model cannot forge a user prompt.
-export function grant(prompt = '') {
+// Text that other sessions or the app can put into a prompt. Greedy, so a fake closing tag inside a block cannot escape it.
+const INJECTED = /<(cross-session-message|system-reminder|side-sessions-event|task-notification|ci-monitor-event)\b[\s\S]*<\/\1>/gi;
+
+// "+3 subagents" or "subagents +3" typed by the USER raises this turn's cap.
+export function grant(text = '') {
+  const prompt = text.replace(INJECTED, '');
   const m = /\+\s*(\d{1,2})\s+subagents?|subagents?\s*\+\s*(\d{1,2})/i.exec(prompt);
   return m ? Number(m[1] ?? m[2]) : 0;
 }
