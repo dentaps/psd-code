@@ -1,6 +1,6 @@
 {
   "name": "psd-code",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "PSD coding workflow for Claude Code: commit format + guard, semver release flow, onboarding, engineering rules, C# rules, Advisor session, director (separate Implementer session), runner (cheap Haiku session for easy and batch work), deploy monitor (watch the pipeline until the release is verified), design skills, SEO skills, session handover, and hooks (commit/push guard, AI and plan file block, 5-subagent limit, graphify nudge, stackdump cleanup).",
   "author": {
     "name": "PSD",

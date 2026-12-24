@@ -2,6 +2,9 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.8.1 - 2026-12-25
+- `handover` uses `claude-mem:handoff` when that plugin is installed: full continuation notes for unfinished work, memory pointers for finished work.
+
 ## 1.8.0 - 2026-12-25
 - New skill `handover`: a finished session writes what it did and what went wrong to `.claude/handovers/`; the session that started it checks the file and deletes the session with your approval.
 - `director`, `advisor`, `runner` and `workflow` run it for the sessions they started.
