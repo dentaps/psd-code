@@ -12,6 +12,8 @@ for (const p of ['.claude/settings.json', 'a/.Hallmark/x', '.claude-plugin/plugi
 for (const p of ['README.md', 'src/pages/Skill/index.tsx', 'Plan.cs', 'TodoList.tsx', 'planet.md', 'explanation.md', '.github/workflows/ci.yml', 'docs/claude.png'])
   assert.ok(!blockedPath(p), p);
 
+// Git for Windows can enable fsmonitor system-wide: each temp repo would leave a daemon running. Env, so guard.mjs's own git calls inherit it.
+Object.assign(process.env, { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'core.fsmonitor', GIT_CONFIG_VALUE_0: 'false' });
 const top = mkdtempSync(join(tmpdir(), 'psd-guard-'));
 const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const write = (root, f, body = 'x\n') => { mkdirSync(dirname(join(root, f)), { recursive: true }); writeFileSync(join(root, f), body); };
