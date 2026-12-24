@@ -98,7 +98,7 @@ A push from the Runner may still ask for your permission in the Runner's own cha
 
 ## handover
 
-When a whole task is approved and committed, each session started for it writes `.claude/handovers/{date}-{task}-{session}.md` (done, not done, what went wrong, decisions, state, next; never staged). The session that started them checks the file against git, tells you which sessions go, and deletes them with one approval card; declined, it offers archiving. Only sessions it started are touched, never one with uncommitted work, and the Advisor stays unless you want it gone. `director`, `advisor`, `runner` and `workflow` call it. Outside the desktop app you close the chat yourself.
+When a whole task is approved and committed, each session started for it writes `.claude/handovers/{date}-{task}-{session}.md` (done, not done, what went wrong, decisions, state, next; never staged). The session that started them checks the file against git, tells you which sessions go, and deletes them with one approval card; declined, it offers archiving. Only sessions it started are touched, never one with uncommitted work, and the Advisor stays unless you want it gone. `director`, `advisor`, `runner` and `workflow` call it. With the claude-mem plugin installed, unfinished work gets the fuller `claude-mem:handoff` content in the same file, and finished work gets memory pointers. Outside the desktop app you close the chat yourself.
 
 ## workflow
 

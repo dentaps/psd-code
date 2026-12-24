@@ -21,6 +21,9 @@ Session tools: load with ToolSearch `select:mcp__ccd_session_mgmt__list_sessions
   - **Decisions:** what, why, who decided (user or session)
   - **State:** branch, commits, pushed or not, uncommitted files, files outside the project still needed
   - **Next:** one action
+- **`claude-mem:handoff`** (only if that plugin is installed; otherwise skip this):
+  - Work that will continue in a new session: invoke it for the content (current state, files in play, failed attempts, best theory, ordered next steps, memory pointers). This skill's rules win: the file path above instead of `HANDOFF.md`, no secrets, never committed or added to an ignore file. The 40-line limit does not apply.
+  - Finished work: only add its **Memory pointers** (the few observation ids that matter, one search worth repeating).
 - Report the path and one line. Then do nothing more.
 
 ## 2. Check (the session that started it)
