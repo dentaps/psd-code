@@ -4,7 +4,7 @@ description: Consult a separate "{Model} Advisor" session (model chosen by the u
 ---
 # Advisor session
 
-A persistent, visible session you consult. Different from the built-in `advisor` tool (instant, same transcript, no model choice, no session). Use this skill when the user wants to pick the model, watch the advice, or keep a long-running advisor. Needs the Claude desktop app; if the session tools below are missing, say so and use the built-in `advisor` tool instead.
+A persistent, visible session you consult. Different from the built-in `advisor` tool (instant, same transcript, no model choice, no session). Use this skill when the user wants to pick the model, watch the advice, or keep a long-running advisor. Needs the Claude desktop app; if the session tools below are missing, in Claude Code use the built-in `advisor` tool, and in other harnesses (e.g. Antigravity) spawn a subagent (such as `research` / read-only `invoke_subagent`) or open a separate chat using the compact brief in step 3.
 
 **The Advisor only plans and reviews.** It never implements, edits, runs commands or commits (see Rules).
 

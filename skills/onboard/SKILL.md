@@ -8,10 +8,10 @@ description: Get knowledge of a project before working on it: read docs, refresh
 
 Do in order. Stop and report if a step fails.
 1. Read all docs: README, TODO, CHANGELOG, docs/, CLAUDE.md/AGENTS.md.
-2. Invoke `psd-code:graphify` to refresh and query the graph for structure, entry points, hot paths (skip if the graphify wrapper is not installed here).
-3. Update docs where details are missing or code changed without docs. Commit via `psd-code:commit`.
+2. Invoke `graphify` (`psd-code:graphify` in Claude Code) to refresh and query the graph for structure, entry points, hot paths (skip if the graphify wrapper is not installed here).
+3. Update docs where details are missing or code changed without docs. Commit via `commit` (`psd-code:commit`).
 4. Run ALL tests. Record pass/fail and coverage. Failing before you touched anything = report it, don't hide it.
 5. Add or update benchmarks. All benchmark artifacts (code, results, reports) live in the project's `benchmark/` folder. Keep one baseline result file so later runs can compare.
-6. Finish with: `psd-code:engineer` for any change work.
+6. Finish with: `engineer` (`psd-code:engineer`) for any change work.
 
 Output: 5-line summary: what it is, how to run, test status, benchmark baseline, known gaps.

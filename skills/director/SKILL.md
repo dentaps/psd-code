@@ -4,7 +4,7 @@ description: The reverse of advisor: this session plans and reviews, a separate 
 ---
 # Director
 
-This session directs: plan, review, approve. The Implementer writes the code. Needs the Claude desktop app's session tools; if they are missing, say so and implement here with `psd-code:engineer`.
+This session directs: plan, review, approve. The Implementer writes the code. Needs the Claude desktop app's session tools; if they are missing, say so and either delegate each Todo item to a subagent (e.g. Antigravity's `invoke_subagent`) or separate chat with the same plan file and brief, or implement here with `engineer` (`psd-code:engineer` in Claude Code).
 
 **Session mechanics** (tool loading, pricier-model start, subscribe-then-send, end your turn) are in `psd-code:advisor`: invoke it to read them, and do not create an Advisor.
 

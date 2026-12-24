@@ -9,13 +9,13 @@ description: Working rules once a project is understood: advisor (Opus) plans an
 **Implementer session** (started by `psd-code:director`): skip setup step 1 and loop steps 1 and 6, the Director plans and reviews. Do step 7 only when the Director approves, and never deploy. Wherever this or another skill says to ask the user, ask the Director instead.
 
 Setup (once per session):
-1. Advisor = Opus. A skill cannot set it; if the `advisor` tool is missing, tell the user to type `/advisor opus`.
+1. Advisor = Opus. A skill cannot set it; in Claude Code, if the `advisor` tool is missing, tell the user to type `/advisor opus`. In other harnesses (e.g. Antigravity), use a read-only subagent or separate review chat for steps 1 and 6 of the loop.
 2. Invoke the `ponytail` skill with args `ultra`.
-3. Auto-detect C#: any `*.sln`, `*.csproj` or `*.cs` in the project or change. If found, invoke `psd-code:rules-csharp` before writing code, and check the diff against it before the advisor review.
+3. Auto-detect C#: any `*.sln`, `*.csproj` or `*.cs` in the project or change. If found, invoke `rules-csharp` (`psd-code:rules-csharp` in Claude Code) before writing code, and check the diff against it before the advisor review.
 
 Subagents (hard limit enforced by a hook):
 - At most 5 subagents per turn in total, nested ones included (3 from you + 2 from them = 5, not 5 each).
-- Always pass `model: "haiku"`, unless `CLAUDE_CODE_SUBAGENT_MODEL` is set (then it decides).
+- In Claude Code, always pass `model: "haiku"`, unless `CLAUDE_CODE_SUBAGENT_MODEL` is set (then it decides). In other harnesses, use the cheapest/fastest available model (e.g. `flash_lite` or `flash` in Antigravity).
 - Need more? Stop and ask the user for X more, with the reason. The user raises the cap by typing "+X subagents". Never raise it yourself.
 - Hook check: this limit is a Claude Code hook (`subagent-gate`). Outside Claude Code ask the user once: "Create the equivalent hook first, or continue without it?" Without it, count spawns by hand and keep to 5.
 
@@ -26,6 +26,6 @@ Loop per change:
 4. Benchmark first (`benchmark/`), then optimize only what it shows is hot. Target minimum allocations (zero on hot paths), fast code. Compare to the stored baseline; keep the result file.
 5. Every change weighs: performance, security (validate at trust boundaries, no secrets), robustness (errors, limits, timeouts), reliability (idempotent, no data loss), maintainability (readable, no cleverness without a benchmark proving it).
 6. Ask the advisor to REVIEW the diff, tests and benchmark delta before done.
-7. Commit via `psd-code:commit`; release via `psd-code:deploy`.
+7. Commit via `commit` (`psd-code:commit`); release via `deploy` (`psd-code:deploy`).
 
 Ponytail wins ties: no optimization without a benchmark number, no abstraction for speculative speed.

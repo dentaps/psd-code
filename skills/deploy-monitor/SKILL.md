@@ -7,7 +7,8 @@ description: Deploy, then watch the CI pipeline in a browser until the release i
 Wraps `psd-code:deploy`. Success is never "I pushed": it is "the pipeline passed and the artifact is really there".
 
 ## 0. Load tools (once)
-ToolSearch `select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__find,mcp__claude-in-chrome__browser_batch,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__list_connected_browsers,mcp__claude-in-chrome__select_browser,AskUserQuestion`. If the user picks the built-in browser use the `mcp__Claude_Browser__*` equivalents instead (navigate, get_page_text, computer, find, tabs_close).
+- **Claude Code:** ToolSearch `select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__find,mcp__claude-in-chrome__browser_batch,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__list_connected_browsers,mcp__claude-in-chrome__select_browser,AskUserQuestion`. If the user picks the built-in browser use the `mcp__Claude_Browser__*` equivalents instead (navigate, get_page_text, computer, find, tabs_close).
+- **Antigravity:** Skip `ToolSearch` and step 2's browser choice. Delegate browser actions (open tab, login check, poll, screenshot, cancel/re-run) to the `browser` subagent, and use `ask_question` or plain text instead of `AskUserQuestion`.
 
 ## 1. Deploy
 1. Invoke `psd-code:deploy` and follow it (docs, bump, bump commit last, push). Deploy needs the user's go-ahead: if the user did not already say deploy/publish, ask first.
