@@ -2,6 +2,19 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.7.0 - 2026-12-25
+- New skill `designer`: entry point for broad design work, routing to the three design skills below and offering `seo`.
+- New skill `designer-atelier`: picks one visual direction and builds it through the `hallmark` or `impeccable` skill, when installed. Done only after its slop check passes.
+- New skill `designer-composition`: arranges a hero, poster or picture before it is drawn or coded.
+- New skill `designer-rendering`: makes real-time 3D look real, one light or surface effect at a time.
+- New skill `seo`: audits and improves how public pages are found, inside search spam policies.
+- New skill `seo-checker`: crawls a live, local or unpublished site with its own crawler, exports CSV and reports at most five fixes.
+- New skill `seo-ai`: being found and quoted correctly in AI answers, by honest means.
+- `advisor` and `director`: brainstorm with you and get the design approved before planning.
+- `director`: independent plan items can run in parallel, one Implementer each.
+- `engineer`: habits for bugs, review comments and proof before "done".
+- `workflow` and `engineer`: work that changes how a UI looks or moves goes through `designer` first.
+
 ## 1.6.0 - 2026-12-24
 - New skill `runner`: a cheap "Haiku Runner" session (Haiku 5.5, medium) executes easy, long and batch work and reports. `director`, `engineer` and `workflow` point to it.
 - `deploy` and `deploy-monitor` (Claude desktop app): the session keeps the judgement and the Runner executes. A push from the Runner may still ask for your permission in the Runner's own chat.

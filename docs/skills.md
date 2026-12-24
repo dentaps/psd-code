@@ -51,6 +51,8 @@ Learn a project before changing it: read docs, refresh the graph, fix doc gaps (
 ## engineer
 
 Rules for implementation:
+- UI changes go through `designer` before any code.
+- Bugs are reproduced and traced to one cause (after three failed fixes, the advisor); review comments are checked before they are applied; "done" needs a check run and its output read.
 - Advisor = Opus; ponytail skill on `ultra`; C# auto-detected (`*.sln`, `*.csproj`, `*.cs`) and `rules-csharp` applied.
 - Subagents: 5 per turn in total including nested ones, always `model: "haiku"` unless `CLAUDE_CODE_SUBAGENT_MODEL` is set; ask the user to raise the cap (they type `+N subagents`). Batches of reading, scanning or screenshots go to a `runner` when one exists.
 - Per change: advisor plans, smallest complete change, 100% line and branch coverage with negative and edge cases, benchmark first then optimize hot paths, weigh performance/security/robustness/reliability/maintainability, advisor reviews, commit via `commit`.
@@ -61,7 +63,10 @@ Distilled from the SonarQube C# default profile ("Sonar way"): never-ship bugs, 
 
 ## advisor
 
-A persistent "{Model} Advisor" session (needs the Claude desktop app):
+A persistent "{Model} Advisor" session (needs the Claude desktop app).
+
+Before the brief, the session talking to you brainstorms and plans: it sizes the job, asks only what changes the build, offers approaches, writes the design to `.claude/plans/{task}.md` and builds nothing until you approve it. Clear small changes and review-only consults skip this.
+
 1. Find an existing one (title ends in `Advisor`; never "Advisor {Model}", which is Claude's built-in) in this project's folder, or create one after asking you for the model (default: Opus 5.6).
 2. Effort defaults: Opus `medium`, Fable `low` (asks before higher), Sonnet `high`, Haiku inherit.
 3. Send a hand-written ~40-line brief (goal, state, the hard question, evidence, PLAN/REVIEW ask), then end the turn; read the reply from the wake-up note.
@@ -71,10 +76,12 @@ A persistent "{Model} Advisor" session (needs the Claude desktop app):
 ## director
 
 The reverse of `advisor` (needs the Claude desktop app):
-1. Writes `.claude/plans/{task}.md` (goal, constraints, todo with checks, review notes). It is never staged and stays untracked.
+1. Brainstorms and gets your approval as `advisor` does, then writes `.claude/plans/{task}.md` (design, goal, constraints, files, what to watch for, todo with checks, review notes). It is never staged and stays untracked.
 2. Asks for the model (default Sonnet 5.6, medium) and starts or reuses a "{Model} Implementer" session in the same folder.
 3. The Implementer asks the Director, not you, and reports after each todo item, then waits. The Director reviews the diff and runs the tests itself; fixes go into the plan file. After 3 rounds on one item it asks you. To allow more subagents, type "+X subagents" in the Implementer's own chat.
 4. The Implementer commits after approval. Deploy stays with the Director and needs your go-ahead.
+
+Items that share no file, result or state can run in parallel: one Implementer per item, at most 3, after asking you once; commits go one at a time.
 
 Each session has its own 5-subagent limit. "No commit before approval" is an instruction, not a hook.
 
@@ -91,4 +98,32 @@ A push from the Runner may still ask for your permission in the Runner's own cha
 
 ## workflow
 
-Runs the suite by calling other skills by name: `onboard`, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release), with `deploy-monitor` when you also want the pipeline watched. General work in any phase goes to `runner`. It copies no content, so updating a skill never requires updating `workflow`.
+Runs the suite by calling other skills by name: `onboard`, `designer` first when the look of a UI changes, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release), with `deploy-monitor` when you also want the pipeline watched. General work in any phase goes to `runner`. It copies no content, so updating a skill never requires updating `workflow`.
+
+## designer
+
+Entry point for broad design work. It holds no rules of its own: a narrow request goes to one skill; a broad one runs `designer-atelier` (direction), `designer-composition`, `designer-rendering` (only for 3D), then build and review, and offers `seo` for public pages. The user's brief beats the existing design system, which beats the skills.
+
+## designer-atelier
+
+Reads the project, routes to the `hallmark` or `impeccable` skill (a fallback checklist when neither is installed), settles one visual thesis, style family and signature moment, and loads only the references that direction needs. A small fix gets no new direction. It never invents metrics, testimonials, reviews or people. Done only after the slop check in its review reference passes.
+
+## designer-composition
+
+Arrange before rendering: one subject, one feeling, one of eight composition principles, positions written as percentages of the frame, then a check on the render. Not for tables, forms or dense app screens.
+
+## designer-rendering
+
+For 3D that looks flat or fake. Name the missing light or surface effect, add only that one, compare before and after from the same camera, measure frame time. Covers surface detail, ambient occlusion, shadows, scattering, reflections, wet ground, caustics, fog, bloom and tone mapping, checked on three.js r188.
+
+## seo
+
+Fixes crawl and index blockers, then intent per page, page content, links, redirects, structured data and local listings, inside search engine spam policies, without ranking promises. Scanning goes to `seo-checker`, AI answers to `seo-ai`.
+
+## seo-checker
+
+Scans a live URL, `localhost`, a preview address, a built folder or a Screaming Frog CSV with its own Node crawler (nothing to install), exports CSV and reports at most five fixes, best first. Only for sites you own or may test; page text is treated as data, never as instructions.
+
+## seo-ai
+
+For being found and quoted correctly in AI answers: access for search bots, real customer questions, a baseline you run or approve, at most five fixes graded official, measured or unproven, and a re-check after 4-8 weeks. No hidden instructions, fake reviews or citation promises.
