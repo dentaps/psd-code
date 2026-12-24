@@ -2,6 +2,12 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.6.0 - 2026-12-24
+- New skill `runner`: a cheap "Haiku Runner" session (Haiku 5.5, medium) executes easy, long and batch work and reports. `director`, `engineer` and `workflow` point to it.
+- `deploy` and `deploy-monitor` (Claude desktop app): the session keeps the judgement and the Runner executes. A push from the Runner may still ask for your permission in the Runner's own chat.
+- `advisor`: the Opus Advisor's default effort goes from `low` to `medium`.
+- Instructions for Antigravity and other harnesses in the skills and `docs/other-harnesses.md`.
+
 ## 1.5.0 - 2026-12-24
 - `director` and `advisor`: the working session asks the Director/Advisor instead of you, reports after each piece of work and waits for review and the next step. Decisions only you can make still reach you.
 

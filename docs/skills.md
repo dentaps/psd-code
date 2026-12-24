@@ -30,11 +30,15 @@ Rules: scope is UPPER_CASE; message is imperative with no trailing period; never
 5. Commit only the version files, alone, last: `:rocket: ci (DEPLOY): Bump version to x.x.x.x` (`PUBLISH` for libraries).
 6. Confirm the bump is HEAD, then push. The guard blocks the push if a bump commit exists but is not last.
 
+In the Claude desktop app, the session keeps the judgement (your go-ahead, steps 1-3, the exact version) and a `runner` executes steps 4-6. The push may still ask for your permission in the Runner's own chat.
+
 Version is `MAJOR.MINOR.PATCH.ITERATION`; ITERATION only increments on a redeploy and resets to 0 when any other segment changes.
 
 ## deploy-monitor
 
 Wraps `deploy`: after the push it opens the pipeline page (asks which browser; never signs in for you), polls the run for the pushed commit, cancels and starts a new pipeline for a stuck job, reads failed job logs, and reports success only when the pipeline passed and the artifact is really available (for NuGet, a restore into a fresh packages folder). Re-runs and fix loops are capped at 2.
+
+In the Claude desktop app, a `runner` does the deploy execution, pipeline watching, artifact check and cleanup; the session asks you about the go-ahead, browser and sign-in, diagnoses real failures and writes the report. The push may still ask for your permission in the Runner's own chat.
 
 ## graphify
 
@@ -48,7 +52,7 @@ Learn a project before changing it: read docs, refresh the graph, fix doc gaps (
 
 Rules for implementation:
 - Advisor = Opus; ponytail skill on `ultra`; C# auto-detected (`*.sln`, `*.csproj`, `*.cs`) and `rules-csharp` applied.
-- Subagents: 5 per turn in total including nested ones, always `model: "haiku"` unless `CLAUDE_CODE_SUBAGENT_MODEL` is set; ask the user to raise the cap (they type `+N subagents`).
+- Subagents: 5 per turn in total including nested ones, always `model: "haiku"` unless `CLAUDE_CODE_SUBAGENT_MODEL` is set; ask the user to raise the cap (they type `+N subagents`). Batches of reading, scanning or screenshots go to a `runner` when one exists.
 - Per change: advisor plans, smallest complete change, 100% line and branch coverage with negative and edge cases, benchmark first then optimize hot paths, weigh performance/security/robustness/reliability/maintainability, advisor reviews, commit via `commit`.
 
 ## rules-csharp
@@ -59,7 +63,7 @@ Distilled from the SonarQube C# default profile ("Sonar way"): never-ship bugs, 
 
 A persistent "{Model} Advisor" session (needs the Claude desktop app):
 1. Find an existing one (title ends in `Advisor`; never "Advisor {Model}", which is Claude's built-in) in this project's folder, or create one after asking you for the model (default: Opus 5.6).
-2. Effort defaults: Opus/Fable `low` (asks before higher), Sonnet `high`, Haiku inherit.
+2. Effort defaults: Opus `medium`, Fable `low` (asks before higher), Sonnet `high`, Haiku inherit.
 3. Send a hand-written ~40-line brief (goal, state, the hard question, evidence, PLAN/REVIEW ask), then end the turn; read the reply from the wake-up note.
 4. The Advisor only plans and reviews. It never implements unless you ask and confirm in chat; it stays in plan mode.
 5. While doing the work, the session asks the Advisor, not you, and after each piece of work sends what was done plus "please review, what is next?". You are still asked for permission prompts, deploys, destructive actions, scope changes, pricier models or higher effort, and extra subagents.
@@ -74,6 +78,17 @@ The reverse of `advisor` (needs the Claude desktop app):
 
 Each session has its own 5-subagent limit. "No commit before approval" is an instruction, not a hook.
 
+If the plan has general work (reading, scanning, screenshots, test runs), the Director also finds or creates a `runner` and gives its id to the Implementer. Recommended for the Director: Opus 5.6 at `medium`.
+
+## runner
+
+A "Haiku Runner" session (Haiku 5.5, medium effort; needs the Claude desktop app) that executes and reports, and never plans, reviews or writes product code:
+1. Used for batches and long work: scanning, crawling, screenshots, logs, test runs, deploy execution, pipeline watching. Small lookups stay with the caller.
+2. Reuses a free Runner in the same folder or creates one, up to 3 per project, without asking for model or effort.
+3. May use Haiku subagents (5 per turn), never starts another session, never asks you, and reports in at most 15 lines, which the caller treats as leads.
+
+A push from the Runner may still ask for your permission in the Runner's own chat.
+
 ## workflow
 
-Runs the suite by calling other skills by name: `onboard`, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release), with `deploy-monitor` when you also want the pipeline watched. It copies no content, so updating a skill never requires updating `workflow`.
+Runs the suite by calling other skills by name: `onboard`, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release), with `deploy-monitor` when you also want the pipeline watched. General work in any phase goes to `runner`. It copies no content, so updating a skill never requires updating `workflow`.

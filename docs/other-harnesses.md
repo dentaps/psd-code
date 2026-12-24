@@ -23,6 +23,7 @@ Harnesses that read `AGENTS.md` can use the one in the repo root as a short poin
 | AI/plan file guard | Claude Code hook | Check staged files and unpushed commits by hand (`commit` skill), or call `hooks/guard.mjs` from your own hook |
 | `advisor` | Uses the Claude desktop app's session tools | Use a read-only subagent (e.g. Antigravity's `invoke_subagent`) or your harness's own review mechanism |
 | `deploy-monitor` | Uses Claude's browser MCP tools (`ToolSearch`) | In Antigravity, delegate browser steps to the `browser` subagent |
+| `runner` | Uses the Claude desktop app's session tools | Use a cheap subagent for the same work |
 | `/plugin` install | Claude Code only | Copy files as above |
 
 ## Equivalent by hand
