@@ -2,6 +2,9 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.5.0 - 2026-12-24
+- `director` and `advisor`: the working session asks the Director/Advisor instead of you, reports after each piece of work and waits for review and the next step. Decisions only you can make still reach you.
+
 ## 1.4.0 - 2026-12-23
 - Commit guard: AI and plan files cannot be committed or pushed outside plugin repos.
 - `commit`: no AI attribution in commit messages or PR/MR descriptions.

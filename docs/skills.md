@@ -62,13 +62,14 @@ A persistent "{Model} Advisor" session (needs the Claude desktop app):
 2. Effort defaults: Opus/Fable `low` (asks before higher), Sonnet `high`, Haiku inherit.
 3. Send a hand-written ~40-line brief (goal, state, the hard question, evidence, PLAN/REVIEW ask), then end the turn; read the reply from the wake-up note.
 4. The Advisor only plans and reviews. It never implements unless you ask and confirm in chat; it stays in plan mode.
+5. While doing the work, the session asks the Advisor, not you, and after each piece of work sends what was done plus "please review, what is next?". You are still asked for permission prompts, deploys, destructive actions, scope changes, pricier models or higher effort, and extra subagents.
 
 ## director
 
 The reverse of `advisor` (needs the Claude desktop app):
 1. Writes `.claude/plans/{task}.md` (goal, constraints, todo with checks, review notes). It is never staged and stays untracked.
 2. Asks for the model (default Sonnet 5.6, medium) and starts or reuses a "{Model} Implementer" session in the same folder.
-3. Reviews the diff and runs the tests itself; fixes go into the plan file. After 3 rounds without approval it asks you.
+3. The Implementer asks the Director, not you, and reports after each todo item, then waits. The Director reviews the diff and runs the tests itself; fixes go into the plan file. After 3 rounds on one item it asks you. To allow more subagents, type "+X subagents" in the Implementer's own chat.
 4. The Implementer commits after approval. Deploy stays with the Director and needs your go-ahead.
 
 Each session has its own 5-subagent limit. "No commit before approval" is an instruction, not a hook.
