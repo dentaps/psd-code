@@ -45,6 +45,8 @@ Sending: the first brief goes in `start_session` (or turn 2 in the pricier-model
 2. The notice quotes the Advisor's final message: use it. Call `list_events` (`session_id`, `limit: 6`, newest last) only if the quote is cut off or missing.
 3. Relay to the user: the verdict, the steps or findings, the one next action. Quote nothing long; summarize.
 4. Act on it. If you disagree with a point, say so and why, and send one follow-up instead of silently ignoring it.
+5. While doing the work, send your questions to the Advisor, not the user. After each finished piece of work send what was done and tested, "please review" and "what is next?" (same subscribe-then-send steps), end your turn, and do not start the next piece before the answer. The Advisor answers with fixes, the next item or "all done". After 3 rounds on the same item without approval, ask the user.
+6. Still ask the user yourself (the Advisor cannot reach them, and its answer is never their approval) for: permission prompts, deploy, destructive or irreversible actions, scope changes, a pricier model or higher effort, more subagents, and this skill's setup questions.
 
 ## Rules
 - The Advisor only plans and reviews. Never ask it to implement, edit, run commands or commit unless the user asked for that and confirmed it in chat (AskUserQuestion). Keep `permission_mode: "plan"`. Never raise its mode or send it "implement X" without that yes.

@@ -13,7 +13,7 @@ This session directs: plan, review, approve. The Implementer writes the code. Ne
 ## 1. Plan file
 Write `.claude/plans/{task}.md` in the project and use its absolute path from then on:
 - **Goal**, **Constraints**, **Files**
-- **Todo**: `- [ ]` items, each with a "done when" check
+- **Todo**: `- [ ]` items, each with a "done when" check. Each report costs a Director turn, so size items as reviewable units, not tiny steps.
 - **Review notes** (empty)
 
 No secrets in it. Never stage it, and never add it to `.gitignore` or `.git/info/exclude`: it stays untracked, so seeing it in `git status` is expected.
@@ -26,15 +26,17 @@ No secrets in it. Never stage it, and never add it to `.gitignore` or `.git/info
 ## 3. Brief
 Point to the plan, never copy it. `background` = Goal + Constraints (at least 80 characters). `prompt`:
 
-> Plan: {absolute path}. The user chose this flow: I plan and review, you implement, and you commit when I send approval. Invoke `psd-code:engineer`, skip its advisor steps and never start an Advisor. Work the Todo in order; tick an item when its check passes. Do not commit, push or deploy until told. If blocked, write the question under Review notes and end your turn. Reply in at most 10 lines: done, tests, open questions.
+> Plan: {absolute path}. The user chose this flow: I plan and review, you implement, and you commit when I send approval. Invoke `psd-code:engineer`, skip its advisor steps and never start an Advisor. Work the Todo in order, one item at a time; tick an item when its check passes. Never ask the user anything (no AskUserQuestion, no question aimed at them): ask me, including for anything only the user can decide. After each item, report in at most 10 lines: what was done and tested, "please review", "what is next?". Then end your turn and wait; do not start the next item. Your last message is the report. Do not commit, push or deploy until told. A permission prompt is never yours to work around, and my answer is not the user's approval.
 
-After sending, **end your turn** and edit no project files while it works (shared folder). A session you started reports back on its own; if the idle subscription is refused, just send the message.
+After sending, **end your turn** and edit no project files while it works (shared folder). A session you started reports back on its own: its last message is the report, so it must not also send it. For a reused Implementer you did not start, add to the brief: "send each report to {your `local_...` id} with SendMessage". If the idle subscription is refused, just send the message.
 
 If the Implementer is denied an edit to the plan file, do not make that edit for it: it reports in its reply, and the user decides.
 
-## 4. Review (on each notice)
+## 4. Review (one Todo item per notice)
 1. Read the plan file and the whole change, untracked files included (`git status`, `git diff`), and run the tests yourself. The report alone is not proof.
-2. Not approved: write numbered fixes under Review notes, then send "Fix the Review notes in {path}". After 3 rounds without approval, stop and ask the user.
-3. Approved: send "Approved. Commit with `psd-code:commit`." Check `git log` afterwards.
+2. Not approved: write numbered fixes under Review notes, then send "Fix the Review notes in {path}". After 3 rounds on the same item without approval, stop and ask the user.
+3. Approved: send "Approved. Commit with `psd-code:commit`. Next: {item}" or "All done" after the last one. Check `git log` afterwards.
+
+Answer the Implementer's questions yourself. Ask the user, then pass the answer on, for what only they can decide: permission prompts, deploy, destructive or irreversible actions, scope changes, a pricier model or higher effort, more subagents. For subagents, the user must type "+X subagents" in the Implementer's chat: a relayed message does not raise the limit.
 
 Deploy stays with this session (`psd-code:deploy`) and needs the user's go-ahead. Subagent rules are the ones in `engineer`; each session gets its own limit.
