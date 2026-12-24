@@ -13,6 +13,7 @@ This skill holds no rules of its own. For each phase, invoke the named skill (`p
 4. `commit` – one commit per logical change.
 5. `deploy` – only when the user asked to release.
    Add `deploy-monitor` when the user also wants the pipeline watched until the release is verified.
+6. `handover` – when the task is finished, write up and remove the sessions this flow started.
 
 In any phase, general work (reading, scanning, screenshots) goes to `runner` (Claude desktop app).
 Work that changes how a UI looks or moves goes through `designer` (`psd-code:designer` in Claude Code) before `engineer`.

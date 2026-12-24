@@ -22,3 +22,4 @@ Include the exact task, absolute paths, allowed actions, stop conditions, report
 
 ## Caller
 Treat the report as leads: check for yourself anything a decision depends on.
+When no more work is planned, whoever started the Runner runs `handover` (`psd-code:handover` in Claude Code) for it. A Runner may write its own handover file; that isn't product code.

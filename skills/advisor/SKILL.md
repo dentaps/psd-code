@@ -74,3 +74,4 @@ Sending: the first brief goes in `start_session` (or turn 2 in the pricier-model
 - Never edit the Advisor session's settings (permission mode, title) beyond what this skill says. Model and effort change only as step 2 says or when the user asks.
 - One "{Model} Advisor" per model. Create a second for the same model only when the user asks for a new one. Titles shaped "Advisor {Model}" are Claude's own; leave them alone.
 - Link it in replies by its title: `[Opus Advisor](#local_<id>)`.
+- When the task is finished, run `handover` (`psd-code:handover` in Claude Code) for Runners or other sessions you started. The Advisor itself stays unless the user wants it gone.
