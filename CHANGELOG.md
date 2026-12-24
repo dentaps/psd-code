@@ -2,6 +2,10 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.8.0 - 2026-12-25
+- New skill `handover`: a finished session writes what it did and what went wrong to `.claude/handovers/`; the session that started it checks the file and deletes the session with your approval.
+- `director`, `advisor`, `runner` and `workflow` run it for the sessions they started.
+
 ## 1.7.0 - 2026-12-25
 - New skill `designer`: entry point for broad design work, routing to the three design skills below and offering `seo`.
 - New skill `designer-atelier`: picks one visual direction and builds it through the `hallmark` or `impeccable` skill, when installed. Done only after its slop check passes.

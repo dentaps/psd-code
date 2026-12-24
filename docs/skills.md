@@ -96,9 +96,13 @@ A "Haiku Runner" session (Haiku 5.5, medium effort; needs the Claude desktop app
 
 A push from the Runner may still ask for your permission in the Runner's own chat.
 
+## handover
+
+When a whole task is approved and committed, each session started for it writes `.claude/handovers/{date}-{task}-{session}.md` (done, not done, what went wrong, decisions, state, next; never staged). The session that started them checks the file against git, tells you which sessions go, and deletes them with one approval card; declined, it offers archiving. Only sessions it started are touched, never one with uncommitted work, and the Advisor stays unless you want it gone. `director`, `advisor`, `runner` and `workflow` call it. Outside the desktop app you close the chat yourself.
+
 ## workflow
 
-Runs the suite by calling other skills by name: `onboard`, `designer` first when the look of a UI changes, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release), with `deploy-monitor` when you also want the pipeline watched. General work in any phase goes to `runner`. It copies no content, so updating a skill never requires updating `workflow`.
+Runs the suite by calling other skills by name: `onboard`, `designer` first when the look of a UI changes, then `engineer` (which calls `advisor` for plan and review), then `commit`, then `deploy` (only when you ask to release), with `deploy-monitor` when you also want the pipeline watched, and `handover` when the task is finished. General work in any phase goes to `runner`. It copies no content, so updating a skill never requires updating `workflow`.
 
 ## designer
 

@@ -2,7 +2,7 @@
 
 A Claude Code plugin with the PSD coding workflow: a strict commit format, a semver release flow, project onboarding, engineering rules, C# rules, a separate "Advisor" session, a cheap "Haiku Runner" session for easy work, design and SEO skills, and hooks that enforce the rules instead of trusting the model to remember them.
 
-- **18 skills**: `commit`, `deploy`, `deploy-monitor`, `graphify`, `onboard`, `engineer`, `rules-csharp`, `advisor`, `director`, `runner`, `workflow`, `designer`, `designer-atelier`, `designer-composition`, `designer-rendering`, `seo`, `seo-checker`, `seo-ai`
+- **19 skills**: `commit`, `deploy`, `deploy-monitor`, `graphify`, `onboard`, `engineer`, `rules-csharp`, `advisor`, `director`, `runner`, `handover`, `workflow`, `designer`, `designer-atelier`, `designer-composition`, `designer-rendering`, `seo`, `seo-checker`, `seo-ai`
 - **4 hooks** (Claude Code only): commit/push guard, 5-subagent limit, graphify nudge + advisor reminder, `bash.exe.stackdump` cleanup
 - Pure Node (>= 18) scripts, no dependencies, fail-open (a bug in a hook never blocks your work)
 
@@ -37,6 +37,7 @@ Skills are plain `SKILL.md` files, so any harness that reads that format can use
 | [`advisor`](skills/advisor/SKILL.md) | Brainstorm and plan with you, then a separate "{Model} Advisor" session that plans and reviews; never implements |
 | [`director`](skills/director/SKILL.md) | The reverse of advisor: this session plans and reviews, separate "{Model} Implementer" sessions write the code, in parallel when items are independent |
 | [`runner`](skills/runner/SKILL.md) | A cheap "Haiku Runner" session that executes easy, long or batch work (deploys, pipeline watching, scanning) and reports; in Claude Code a push from it may still ask your permission in the Runner's own chat |
+| [`handover`](skills/handover/SKILL.md) | A finished session writes what it did and what went wrong, then the session that started it removes it (your approval) |
 | [`workflow`](skills/workflow/SKILL.md) | The whole coding flow in order, by calling the other skills by name |
 | [`designer`](skills/designer/SKILL.md) | Entry point for broad design work; routes to the design skills below |
 | [`designer-atelier`](skills/designer-atelier/SKILL.md) | One visual direction from a brief, built to the bar of `hallmark` / `impeccable` |
