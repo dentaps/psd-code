@@ -27,6 +27,26 @@ ToolSearch `select:mcp__ccd_session__start_session,mcp__ccd_session_mgmt__list_s
    - Chosen model is the same family as yours or cheaper: pass `model` (and `effort` if at or below yours) to `start_session`, with the brief (step 3) as `prompt` + `background`. If `effort` is above yours, start it, then `set_session_effort` before the next turn.
    - Chosen model is pricier: `start_session` ignores `model`, and a later `set_session_model` only applies from the next turn. So start with the prompt "Advisor setup: reply READY, do nothing else." (`background` from the brief's Goal + Where we are lines, at least 80 chars, no transcript). Then `set_session_model` and `set_session_effort` (the app may ask the user to approve; a rejected id is listed in its answer). When the READY note arrives, confirm with `get_session` (`model`, `effort`), then send the brief as turn 2 (step 3).
 
+## Before the brief: brainstorm, then plan
+The session talking to the user does this. An Advisor or Implementer never does: it cannot reach the user.
+
+**Brainstorm**
+- Size the job first. Skip for a clear small change (state the defaults you chose), for an approved design or "just do it", and for REVIEW or HOW-TO consults.
+- Read the code, docs and past decisions first, and ask nothing they answer.
+- In a few lines say back what the user wants, for whom and why (mark a guess as one), plus any finding that changes the job.
+- Ask only what changes the build, one question at a time, most important first. While the why is unknown ask openly; after that give named options, their trade-offs and your pick. Decide the rest yourself and say so.
+- Offer 2-3 real approaches and recommend one. If only one is sensible, say why.
+- Start `.claude/plans/{task}.md` (untracked, never staged) with the design: goal and why, not doing, what would make it fail, approach chosen and rejected, the user's decisions, your own calls. Small job: a few lines.
+- **Gate:** build nothing until the user approves the design; a yes covers only what they saw. Reading, and a throwaway trial they agreed to, are fine. Several independent projects in one request: split and order them first.
+
+**Plan** (from the approved design)
+- Settle what the implementer cannot decide alone: files, names, signatures, exact values and the test proving each item. No function bodies unless the algorithm is the decision.
+- One item is the smallest part a reviewer could reject by itself. It ends testable and includes its own docs and setup.
+- **Watch for:** up to five inputs or failures the design implies but nobody named, each tested in the item that owns it.
+- Before sending: each design point has an item, names agree, nothing says "TBD", "handle edge cases" or "add tests", and the plan is shorter than its code.
+
+Put the design's key lines and the user's decisions in the brief, so the Advisor does not reopen them.
+
 ## 3. Compact brief (what you send)
 Write it yourself; never dump the transcript (use `context: "fork"` only if the user says "send everything"). Under about 40 lines. With `start_session`: `background` = Goal + Where we are (at least 80 chars); `prompt` = The hard part + Evidence + Ask + Reply format.
 - **Goal** in one sentence, and the repo/project path.

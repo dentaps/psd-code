@@ -15,6 +15,7 @@ This skill holds no rules of its own. For each phase, invoke the named skill (`p
    Add `deploy-monitor` when the user also wants the pipeline watched until the release is verified.
 
 In any phase, general work (reading, scanning, screenshots) goes to `runner` (Claude desktop app).
+Work that changes how a UI looks or moves goes through `designer` (`psd-code:designer` in Claude Code) before `engineer`.
 
 Rules:
 - Do not copy or restate the other skills' content here. Update them, not this file.

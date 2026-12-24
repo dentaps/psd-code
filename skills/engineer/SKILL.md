@@ -29,4 +29,11 @@ Loop per change:
 6. Ask the advisor to REVIEW the diff, tests and benchmark delta before done.
 7. Commit via `commit` (`psd-code:commit`); release via `deploy` (`psd-code:deploy`).
 
+Habits:
+- Bugs: reproduce it, read the whole error, compare with a case that works, name one cause, and fix that cause with a test that failed first. After three failed fixes, stop and send the design to the advisor.
+- Review comments: check each against the code first; ask about unclear ones; answer a wrong one with the reason instead of applying it.
+- Done means shown: run the check and read its output before saying it passes; an old run or another agent's report is not proof.
+
+Work that changes how a UI looks or moves goes through `designer` (`psd-code:designer` in Claude Code) before any code is written.
+
 Ponytail wins ties: no optimization without a benchmark number, no abstraction for speculative speed.
