@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "psd-code",
-      "description": "Commit format + guard, semver release flow, onboarding, engineering rules, C# rules, Advisor session, Haiku Runner session, workflow suite, and safety hooks.",
+      "description": "Commit format + guard, semver release flow, onboarding, engineering rules, C# rules, Advisor session, Haiku Runner session, workflow suite, design skills, SEO skills, and safety hooks.",
       "source": "./",
       "category": "productivity"
     }
