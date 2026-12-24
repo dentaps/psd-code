@@ -10,6 +10,14 @@ Wraps `psd-code:deploy`. Success is never "I pushed": it is "the pipeline passed
 - **Claude Code:** ToolSearch `select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__find,mcp__claude-in-chrome__browser_batch,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__list_connected_browsers,mcp__claude-in-chrome__select_browser,AskUserQuestion`. If the user picks the built-in browser use the `mcp__Claude_Browser__*` equivalents instead (navigate, get_page_text, computer, find, tabs_close).
 - **Antigravity:** Skip `ToolSearch` and step 2's browser choice. Delegate browser actions (open tab, login check, poll, screenshot, cancel/re-run) to the `browser` subagent, and use `ask_question` or plain text instead of `AskUserQuestion`.
 
+## Who runs what (Claude Code only)
+Split as `psd-code:deploy` says. In a Runner session, execute the steps yourself; do not delegate again. An Implementer session never deploys.
+- **You:** the go-ahead and judgement in step 1, the browser question in step 2 (before briefing; for Chrome also `list_connected_browsers` and which one), diagnosing a real failure and proposing the fix, counting fix loops, the final report.
+- **Runner** (`psd-code:runner`), one brief per wave: the deploy execution, the rest of steps 1-2 (`select_browser` is per session, so it calls it), steps 3-5 and tab and temp cleanup in step 6, with every limit and Rule here. Give it this file's absolute path, your browser choice and the re-runs already used.
+- **Sign-in page:** the Runner stops, leaves the tab open and reports; you ask the user to sign in on that tab (link the Runner), then tell it to continue.
+- **Real failure:** the Runner returns the log lines and stops re-running.
+- **Several independent repos in one wave:** the Runner uses one Haiku subagent each, up to 5.
+
 ## 1. Deploy
 1. Invoke `psd-code:deploy` and follow it (docs, bump, bump commit last, push). Deploy needs the user's go-ahead: if the user did not already say deploy/publish, ask first.
 2. Record: repo remote (`git remote get-url origin`), pushed commit sha, version, branch. Several repos in a chain: do them in dependency order, one wave at a time (independent ones may be pushed together); a wave starts only after the previous wave is VERIFIED (step 5).

@@ -10,6 +10,13 @@ Version = `MAJOR.MINOR.PATCH.ITERATION`
 - MAJOR: breaking change. MINOR: new feature. PATCH: bug fix / small improvement / chore.
 - ITERATION: redeploy only, nothing else changed in the first three. Bumping MAJOR/MINOR/PATCH resets it to 0.
 
+**Who runs it (Claude Code only; elsewhere run every step yourself).** You keep the judgement: the user's go-ahead, steps 1-3, the exact version and, if the version file takes only 3 segments, where the 4th lives. A Runner (`psd-code:runner`) runs steps 4-6.
+- In a Runner session, execute the steps yourself; do not delegate again.
+- An Implementer session never deploys.
+- Brief: repo path, branch, HEAD sha, version files, exact version, exact commit message (nothing appended), the user's go-ahead quoted word for word. The bump commit holds only the version files and nothing is committed after it. The Runner never force-pushes or changes anything else, and stops if HEAD or the tree differs from the brief (untracked AI and plan files aside).
+- Push denied or waiting on a prompt: tell the user and link the Runner; never work around it.
+- After the report, confirm the pushed sha yourself (`git ls-remote origin <branch>`).
+
 Steps:
 1. `git status`. Commit leftovers first (use the `commit` skill). Untracked AI and plan files are expected: leave them.
 2. Update docs first (README, CHANGELOG, docs/) to match what changed since the last bump commit (`git log --grep="Bump version" -1`). Commit via the `commit` skill (`:memo: docs (...)`).

@@ -6,6 +6,8 @@ description: The reverse of advisor: this session plans and reviews, a separate 
 
 This session directs: plan, review, approve. The Implementer writes the code. Needs the Claude desktop app's session tools; if they are missing, say so and either delegate each Todo item to a subagent (e.g. Antigravity's `invoke_subagent`) or separate chat with the same plan file and brief, or implement here with `engineer` (`psd-code:engineer` in Claude Code).
 
+Run this Director on Opus 5.6 at `medium` effort (recommended); never change your own model or effort unless the user asks.
+
 **Session mechanics** (tool loading, pricier-model start, subscribe-then-send, end your turn) are in `psd-code:advisor`: invoke it to read them, and do not create an Advisor.
 
 **Hook check (first).** This flow relies on psd-code hooks (commit/push guard, subagent limit). Hooks only run in Claude Code; elsewhere ask the user once: "Create the equivalent hook first, or continue without it?"
@@ -22,6 +24,7 @@ No secrets in it. Never stage it, and never add it to `.gitignore` or `.git/info
 1. Every time a session is created, ask (AskUserQuestion, recommended first): Sonnet 5.6 `claude-sonnet-5-6` at medium (Recommended), Haiku 5.5 `claude-haiku-5-5`, Opus 5.6 `claude-opus-5-6`. Never go above `medium` effort unless the user agrees. If the skill fired on its own, this question also asks whether to start a session at all.
 2. Reuse an existing "{Model} Implementer" only if its `cwd` is this project's folder. Otherwise create one: `initiation: "user_asked"`, `context: "fresh"`, `title: "{Model} Implementer"`, `name: "{model}-implementer"`, `use_worktree: false` (the untracked plan file would not exist in a new worktree), `wake_when_done: true`. Omit `permission_mode` so it inherits. If this session is in plan mode the Implementer cannot edit: ask the user to leave plan mode first.
 3. If the chosen model is pricier than yours, **or** the chosen effort is higher than yours, start with a "reply READY, do nothing else" prompt, set model and effort, confirm with `get_session`, then send the brief. Otherwise pass both to `start_session`.
+4. **Runner (Claude Code).** General work (reading, scanning, screenshots, test runs) goes to `psd-code:runner`. If the plan has such work, find or create the Runner now, on the user's turn (an Implementer woken by a later message cannot start sessions); with no task yet, its prompt is the Runner rules plus "reply READY". Add to the Implementer's brief: "Runner: {its `local_...` id}. Send it batch work per `psd-code:runner`; you did not start it. If you must wait for it, end your turn and say so."
 
 ## 3. Brief
 Point to the plan, never copy it. `background` = Goal + Constraints (at least 80 characters). `prompt`:

@@ -16,6 +16,7 @@ Setup (once per session):
 Subagents (hard limit enforced by a hook):
 - At most 5 subagents per turn in total, nested ones included (3 from you + 2 from them = 5, not 5 each).
 - In Claude Code, always pass `model: "haiku"`, unless `CLAUDE_CODE_SUBAGENT_MODEL` is set (then it decides). In other harnesses, use the cheapest/fastest available model (e.g. `flash_lite` or `flash` in Antigravity).
+- Batches of reading, scanning or screenshots go to `runner` (`psd-code:runner`) when one exists; small ones to Haiku subagents.
 - Need more? Stop and ask the user for X more, with the reason. The user raises the cap by typing "+X subagents". Never raise it yourself.
 - Hook check: this limit is a Claude Code hook (`subagent-gate`). Outside Claude Code ask the user once: "Create the equivalent hook first, or continue without it?" Without it, count spawns by hand and keep to 5.
 

@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: Full project workflow in one command: onboard, engineer, advisor, commit, deploy. Only calls the other psd-code skills by name, so it never needs updating when they change. Use for "do the whole flow", "end to end", or a new task on a project.
+description: Full project workflow in one command: onboard, engineer, advisor, commit, deploy, with the runner for general work. Only calls the other psd-code skills by name, so it never needs updating when they change. Use for "do the whole flow", "end to end", or a new task on a project.
 ---
 # Workflow (suite)
 
@@ -13,6 +13,8 @@ This skill holds no rules of its own. For each phase, invoke the named skill (`p
 4. `commit` – one commit per logical change.
 5. `deploy` – only when the user asked to release.
    Add `deploy-monitor` when the user also wants the pipeline watched until the release is verified.
+
+In any phase, general work (reading, scanning, screenshots) goes to `runner` (Claude desktop app).
 
 Rules:
 - Do not copy or restate the other skills' content here. Update them, not this file.
