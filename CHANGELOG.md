@@ -2,6 +2,9 @@
 
 Versions follow semver 2.0 (`MAJOR.MINOR.PATCH`). Plugin manifests take three segments, so the fourth "iteration" segment used by `psd-code:deploy` applies to your projects, not to this plugin.
 
+## 1.8.2 - 2026-12-25
+- `handover` archives sessions that have no project folder instead of deleting them, so files stored with them are kept.
+
 ## 1.8.1 - 2026-12-25
 - `handover` uses `claude-mem:handoff` when that plugin is installed: full continuation notes for unfinished work, memory pointers for finished work.
 
