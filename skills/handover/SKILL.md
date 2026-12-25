@@ -34,6 +34,7 @@ Session tools: load with ToolSearch `select:mcp__ccd_session_mgmt__list_sessions
 ## 3. Remove
 - `list_sessions` with `linked: true`: only sessions you started that are finished and idle. One the user opened, or another session started, stays. An Advisor gets a handover and stays unless the user says it goes.
 - Tell the user which sessions go, the handover paths, and that it cannot be undone. Sessions started by a deleted one are archived with it, so name those too. Then delete them all in one `delete_session` call, so the user sees one card. That card is their yes.
+- **No project folder** (its `cwd` is a scratch workspace the app made): archive it with the user's yes, never delete it. Deleting can remove the files stored there, and other sessions may share that folder.
 - Never `force_worktree_cleanup` unless the user agreed, by name, to lose that work.
 - Declined: leave them, offer archiving once, do not ask again. Skipped by the app (open on screen, pinned, working, unsaved or uncommitted changes): say which and why. Delete tool missing: archive with the user's yes, or say how to do it by hand.
 - **Your own session** cannot delete itself: write the handover, then with the user's yes archive `self`, or the user deletes it from the sidebar. Asked to wrap up unfinished work: write the handover anyway, say what is not done, and remove nothing unless the user still wants it.
